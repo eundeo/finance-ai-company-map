@@ -3,6 +3,9 @@
 | 문서 | 상태 | 용도 |
 |---|---|---|
 | [project-plan.md](project-plan.md) | 현재 기획안 | 발표 기준 범위, 세 화면, 관계 상태, 평가와 개발 일정 |
+| [final-checklist.md](final-checklist.md) | 구현 현황과 잔여 작업 | 기획 대비 산출물, 첫 데모 통과 기준, 평가·제출 순서 |
+| [dev/README.md](dev/README.md) | 개발 명세서 | 작업표 기준 S0~S8 단계별 명세서와 최소 충족 요건 |
+| [submission.md](submission.md) | 제출 요건 | 마감, 제출 방법, 출처와 미확인 사항 |
 | [pilot.md](pilot.md) | 작업표 | 이벤트 선정, 원문·재무 검수, 첫 구현 범위 결정 |
 | [archive/initial-draft.md](archive/initial-draft.md) | 보관 | 2026-10-29 최초 초안 원본 |
 
