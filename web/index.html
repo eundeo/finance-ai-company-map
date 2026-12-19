@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>뉴스·공시 기업 탐색 지도</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/d3-hierarchy.min.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+        <path stroke="#7ce4d4" stroke-width="2" fill="none" d="M6 17 26 6M6 17H26M6 17 26 28"/>
+        <g fill="#7ce4d4"><circle cx="6" cy="17" r="5"/><circle cx="26" cy="6" r="4"/>
+          <circle cx="26" cy="17" r="4"/><circle cx="26" cy="28" r="4"/></g>
+      </svg>
+      뉴스·공시 기업 탐색 지도
+      <span>검수 샘플</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <p id="notice" role="status">검수 샘플을 불러오는 중입니다.</p>
+    <noscript>기업 탐색에는 자바스크립트가 필요합니다.</noscript>
+    <div id="app" hidden>
+      <div class="intro">
+        <div class="meta"><label for="event">이벤트 선택</label><span id="date"></span></div>
+        <h1><select id="event"></select></h1>
+        <p id="summary"></p>
+      </div>
+      <div class="layout">
+        <section class="card" aria-labelledby="heading">
+          <div class="toolbar">
+            <h2 id="heading">HBM 사업 관련성 <small id="count"></small></h2>
+            <nav aria-label="보기 선택">
+              <a id="map"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+                <path d="M4 9 14 4M4 9 14 14"/><circle cx="4" cy="9" r="2.5"/>
+                <circle cx="14" cy="4" r="2.5"/><circle cx="14" cy="14" r="2.5"/></svg>지도</a>
+              <a id="list"><svg width="18" height="18" aria-hidden="true">
+                <path d="M1 4h2m3 0h11M1 9h2m3 0h11M1 14h2m3 0h11"/></svg>목록</a>
+            </nav>
+          </div>
+          <div id="explore"></div>
+          <p id="hint"></p>
+        </section>
+        <aside class="card" id="panel" tabindex="-1" aria-labelledby="panelTitle"></aside>
+      </div>
+    </div>
+  </main>
+  <footer class="wrap"><span id="asOf"></span>투자 판단용이 아님</footer>
+  <template id="detail">
+    <div class="panelHead"><h2 id="panelTitle"></h2><a id="close" aria-label="근거 닫기">×</a></div>
+    <div id="status"></div>
+    <details>
+      <summary>기업 정보</summary>
+      <div id="companyInfo"></div>
+    </details>
+    <h3>연결 이유</h3>
+    <p id="reason"></p>
+    <div id="citations"></div>
+    <div class="caution">
+      <strong>미확인 사항</strong>
+      <p>특정 NVIDIA 제품 납품 여부와 매출 변동 원인은 확인 범위 밖</p>
+    </div>
+  </template>
+</body>
+</html>
