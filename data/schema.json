@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "S2 검수 샘플",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["correction_note", "companies", "events", "documents", "evidence", "relations", "financials"],
+  "properties": {
+    "correction_note": {"$ref": "#/$defs/text"},
+    "companies": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/company"}},
+    "events": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/event"}},
+    "documents": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/document"}},
+    "evidence": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/evidence"}},
+    "relations": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/relation"}},
+    "financials": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/financial"}}
+  },
+  "$defs": {
+    "text": {"type": "string", "pattern": "\\S"},
+    "date": {"type": "string", "format": "date"},
+    "url": {"type": "string", "pattern": "^https://[a-zA-Z0-9.-]+/\\S+$"},
+    "corp": {"type": "string", "pattern": "^[0-9]{8}$"},
+    "company": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "stock_code", "name_history"],
+      "properties": {
+        "id": {"$ref": "#/$defs/corp"},
+        "name": {"$ref": "#/$defs/text"},
+        "stock_code": {"anyOf": [{"type": "string", "pattern": "^[0-9]{6}$"}, {"type": "null"}]},
+        "name_history": {
+          "anyOf": [
+            {"type": "array", "minItems": 0, "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
+            {"type": "null"}
+          ]
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "type", "occurred_on", "source_ids", "description"],
+      "properties": {
+        "id": {"$ref": "#/$defs/text"},
+        "title": {"$ref": "#/$defs/text"},
+        "type": {"$ref": "#/$defs/text"},
+        "occurred_on": {"$ref": "#/$defs/date"},
+        "source_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
+        "description": {"$ref": "#/$defs/text"}
+      }
+    },
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "provider",
+        "url",
+        "published_on",
+        "collected_on",
+        "receipt_no",
+        "company_id",
+        "corrects_id"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/text"},
+        "type": {"enum": ["사업보고서", "정기주주총회 결과", "기사", "발표", "제품 사양"]},
+        "provider": {"$ref": "#/$defs/text"},
+        "url": {"$ref": "#/$defs/url"},
+        "published_on": {"anyOf": [{"$ref": "#/$defs/date"}, {"type": "null"}]},
+        "collected_on": {"$ref": "#/$defs/date"},
+        "receipt_no": {"anyOf": [{"type": "string", "pattern": "^[0-9]{14}$"}, {"type": "null"}]},
+        "company_id": {"anyOf": [{"$ref": "#/$defs/corp"}, {"type": "null"}]},
+        "corrects_id": {"anyOf": [{"$ref": "#/$defs/text"}, {"type": "null"}]}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "document_id", "original_text", "location", "location_url"],
+      "properties": {
+        "id": {"$ref": "#/$defs/text"},
+        "document_id": {"$ref": "#/$defs/text"},
+        "original_text": {"anyOf": [{"$ref": "#/$defs/text"}, {"type": "null"}]},
+        "location": {"anyOf": [{"$ref": "#/$defs/text"}, {"type": "null"}]},
+        "location_url": {"anyOf": [{"$ref": "#/$defs/url"}, {"type": "null"}]}
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["result", "reviewer", "reviewed_on"],
+      "properties": {
+        "result": {"enum": ["확인", "검수 전", "확인 불가"]},
+        "reviewer": {"anyOf": [{"$ref": "#/$defs/text"}, {"type": "null"}]},
+        "reviewed_on": {"anyOf": [{"$ref": "#/$defs/date"}, {"type": "null"}]}
+      }
+    },
+    "relation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "from_id",
+        "to_id",
+        "type",
+        "description",
+        "evidence_ids",
+        "status",
+        "review",
+        "open_question"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/text"},
+        "from_id": {"$ref": "#/$defs/text"},
+        "to_id": {"$ref": "#/$defs/corp"},
+        "type": {"enum": ["사업 영위", "공개된 계약·투자", "보도상 관련성", "추정된 영향"]},
+        "description": {"$ref": "#/$defs/text"},
+        "evidence_ids": {"type": "array", "minItems": 0, "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
+        "status": {"enum": ["공시에서 확인", "보도에서 언급", "AI 후보·검토 필요", "공개 자료로 확인 불가"]},
+        "review": {"$ref": "#/$defs/review"},
+        "open_question": {"anyOf": [{"$ref": "#/$defs/text"}, {"type": "null"}]}
+      }
+    },
+    "financial": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "company_id",
+        "account",
+        "amount",
+        "currency",
+        "unit",
+        "statement",
+        "period_start",
+        "period_end",
+        "basis",
+        "document_id",
+        "version",
+        "location",
+        "pending_at_filing",
+        "approval_document_id"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/text"},
+        "company_id": {"$ref": "#/$defs/corp"},
+        "account": {"$ref": "#/$defs/text"},
+        "amount": {"anyOf": [{"type": "integer"}, {"type": "null"}]},
+        "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+        "unit": {"$ref": "#/$defs/text"},
+        "statement": {"enum": ["연결", "별도"]},
+        "period_start": {"$ref": "#/$defs/date"},
+        "period_end": {"$ref": "#/$defs/date"},
+        "basis": {"enum": ["누적", "당기"]},
+        "document_id": {"$ref": "#/$defs/text"},
+        "version": {"enum": ["원본", "정정"]},
+        "location": {"$ref": "#/$defs/text"},
+        "pending_at_filing": {"type": ["boolean", "null"]},
+        "approval_document_id": {"anyOf": [{"$ref": "#/$defs/text"}, {"type": "null"}]}
+      }
+    }
+  }
+}

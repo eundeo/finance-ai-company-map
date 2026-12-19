@@ -1,0 +1,329 @@
+{
+  "correction_note": "파일럿에서 확인된 정정 없음. 가상 정정은 테스트에만 사용한다.",
+  "companies": [
+    {
+      "id": "00164779",
+      "name": "SK하이닉스",
+      "stock_code": null,
+      "name_history": null
+    },
+    {
+      "id": "00126380",
+      "name": "삼성전자",
+      "stock_code": null,
+      "name_history": null
+    },
+    {
+      "id": "00161383",
+      "name": "한미반도체",
+      "stock_code": null,
+      "name_history": null
+    }
+  ],
+  "events": [
+    {
+      "id": "blackwell",
+      "title": "NVIDIA Blackwell 플랫폼 공개",
+      "type": "제품 발표",
+      "occurred_on": "2024-03-18",
+      "source_ids": [
+        "nvidia-announcement",
+        "reuters",
+        "gb200"
+      ],
+      "description": "미국 현지 GTC에서 공개된 플랫폼이다. GB200의 HBM3E 사양을 바탕으로 국내 기업의 HBM 사업을 살펴본다."
+    }
+  ],
+  "documents": [
+    {
+      "id": "nvidia-announcement",
+      "type": "발표",
+      "provider": "NVIDIA",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-blackwell-platform-arrives-to-power-a-new-era-of-computing/",
+      "published_on": "2024-03-18",
+      "collected_on": "2026-12-19",
+      "receipt_no": null,
+      "company_id": null,
+      "corrects_id": null
+    },
+    {
+      "id": "reuters",
+      "type": "기사",
+      "provider": "Reuters (Investing.com)",
+      "url": "https://ca.investing.com/news/economy/nvidia-ai-developer-conference-kicks-off-with-new-chips-in-focus-3309462",
+      "published_on": "2024-03-18",
+      "collected_on": "2026-12-19",
+      "receipt_no": null,
+      "company_id": null,
+      "corrects_id": null
+    },
+    {
+      "id": "gb200",
+      "type": "제품 사양",
+      "provider": "NVIDIA",
+      "url": "https://www.nvidia.com/en-eu/data-center/gb200-nvl72/#specifications",
+      "published_on": null,
+      "collected_on": "2026-12-19",
+      "receipt_no": null,
+      "company_id": null,
+      "corrects_id": null
+    },
+    {
+      "id": "20250319000665",
+      "type": "사업보고서",
+      "provider": "금융감독원 DART",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250319000665",
+      "published_on": "2025-03-19",
+      "collected_on": "2026-12-19",
+      "receipt_no": "20250319000665",
+      "company_id": "00164779",
+      "corrects_id": null
+    },
+    {
+      "id": "20260317000635",
+      "type": "사업보고서",
+      "provider": "금융감독원 DART",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260317000635",
+      "published_on": "2026-03-17",
+      "collected_on": "2026-12-19",
+      "receipt_no": "20260317000635",
+      "company_id": "00164779",
+      "corrects_id": null
+    },
+    {
+      "id": "20250311001085",
+      "type": "사업보고서",
+      "provider": "금융감독원 DART",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250311001085",
+      "published_on": "2025-03-11",
+      "collected_on": "2026-12-19",
+      "receipt_no": "20250311001085",
+      "company_id": "00126380",
+      "corrects_id": null
+    },
+    {
+      "id": "20260310002820",
+      "type": "사업보고서",
+      "provider": "금융감독원 DART",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310002820",
+      "published_on": "2026-03-10",
+      "collected_on": "2026-12-19",
+      "receipt_no": "20260310002820",
+      "company_id": "00126380",
+      "corrects_id": null
+    },
+    {
+      "id": "20250313001171",
+      "type": "사업보고서",
+      "provider": "금융감독원 DART",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250313001171",
+      "published_on": "2025-03-13",
+      "collected_on": "2026-12-19",
+      "receipt_no": "20250313001171",
+      "company_id": "00161383",
+      "corrects_id": null
+    },
+    {
+      "id": "20260312001230",
+      "type": "사업보고서",
+      "provider": "금융감독원 DART",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260312001230",
+      "published_on": "2026-03-12",
+      "collected_on": "2026-12-19",
+      "receipt_no": "20260312001230",
+      "company_id": "00161383",
+      "corrects_id": null
+    },
+    {
+      "id": "20260320800648",
+      "type": "정기주주총회 결과",
+      "provider": "금융감독원 DART",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260320800648",
+      "published_on": "2026-03-20",
+      "collected_on": "2026-12-19",
+      "receipt_no": "20260320800648",
+      "company_id": "00161383",
+      "corrects_id": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "hbm-00164779",
+      "document_id": "20260317000635",
+      "original_text": "HBM4 고객 제공 및 개발 완료",
+      "location": "II.6 주요계약 및 연구개발활동 → 7) HBM",
+      "location_url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260317000635&dcmNo=11132576&eleId=15&offset=231259&length=27163&dtd=dart4.xsd"
+    },
+    {
+      "id": "hbm-00126380",
+      "document_id": "20260310002820",
+      "original_text": "HBM 판매를 확대",
+      "location": "II.7 기타 참고사항 → DS 메모리 사업 4분기 설명",
+      "location_url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260310002820&dcmNo=11104488&eleId=16&offset=313859&length=41206&dtd=dart4.xsd"
+    },
+    {
+      "id": "hbm-00161383",
+      "document_id": "20260312001230",
+      "original_text": "HBM TC(Thermal Compression) 본더",
+      "location": "II.1 사업의 개요 → 고적층 HBM 생산 장비 설명",
+      "location_url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260312001230&dcmNo=11116582&eleId=10&offset=117193&length=2172&dtd=dart4.xsd"
+    }
+  ],
+  "relations": [
+    {
+      "id": "business-00164779",
+      "from_id": "blackwell",
+      "to_id": "00164779",
+      "type": "사업 영위",
+      "description": "AI용 HBM을 개발하고 고객에게 제공하는 메모리 사업",
+      "evidence_ids": [
+        "hbm-00164779"
+      ],
+      "status": "공시에서 확인",
+      "review": {
+        "result": "확인",
+        "reviewer": "개발팀장(사용자 위임)",
+        "reviewed_on": "2026-12-19"
+      },
+      "open_question": null
+    },
+    {
+      "id": "business-00126380",
+      "from_id": "blackwell",
+      "to_id": "00126380",
+      "type": "사업 영위",
+      "description": "DS 메모리 사업에서 HBM을 판매하는 사업",
+      "evidence_ids": [
+        "hbm-00126380"
+      ],
+      "status": "공시에서 확인",
+      "review": {
+        "result": "확인",
+        "reviewer": "개발팀장(사용자 위임)",
+        "reviewed_on": "2026-12-19"
+      },
+      "open_question": null
+    },
+    {
+      "id": "business-00161383",
+      "from_id": "blackwell",
+      "to_id": "00161383",
+      "type": "사업 영위",
+      "description": "HBM 적층 생산에 쓰이는 열압착 본더 장비 사업",
+      "evidence_ids": [
+        "hbm-00161383"
+      ],
+      "status": "공시에서 확인",
+      "review": {
+        "result": "확인",
+        "reviewer": "개발팀장(사용자 위임)",
+        "reviewed_on": "2026-12-19"
+      },
+      "open_question": null
+    }
+  ],
+  "financials": [
+    {
+      "id": "revenue-20250319000665",
+      "company_id": "00164779",
+      "account": "매출액",
+      "amount": 66192960,
+      "currency": "KRW",
+      "unit": "백만원",
+      "statement": "연결",
+      "period_start": "2024-01-01",
+      "period_end": "2024-12-31",
+      "basis": "누적",
+      "document_id": "20250319000665",
+      "version": "원본",
+      "location": "III. 재무에 관한 사항 → 1. 요약재무정보 → 연결재무정보 → 매출액",
+      "pending_at_filing": null,
+      "approval_document_id": null
+    },
+    {
+      "id": "revenue-20260317000635",
+      "company_id": "00164779",
+      "account": "매출액",
+      "amount": 97146675,
+      "currency": "KRW",
+      "unit": "백만원",
+      "statement": "연결",
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31",
+      "basis": "누적",
+      "document_id": "20260317000635",
+      "version": "원본",
+      "location": "III. 재무에 관한 사항 → 1. 요약재무정보 → 연결재무정보 → 매출액",
+      "pending_at_filing": null,
+      "approval_document_id": null
+    },
+    {
+      "id": "revenue-20250311001085",
+      "company_id": "00126380",
+      "account": "매출액",
+      "amount": 300870903,
+      "currency": "KRW",
+      "unit": "백만원",
+      "statement": "연결",
+      "period_start": "2024-01-01",
+      "period_end": "2024-12-31",
+      "basis": "누적",
+      "document_id": "20250311001085",
+      "version": "원본",
+      "location": "III. 재무에 관한 사항 → 1. 요약재무정보 → 연결재무정보 → 매출액",
+      "pending_at_filing": null,
+      "approval_document_id": null
+    },
+    {
+      "id": "revenue-20260310002820",
+      "company_id": "00126380",
+      "account": "매출액",
+      "amount": 333605938,
+      "currency": "KRW",
+      "unit": "백만원",
+      "statement": "연결",
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31",
+      "basis": "누적",
+      "document_id": "20260310002820",
+      "version": "원본",
+      "location": "III. 재무에 관한 사항 → 1. 요약재무정보 → 연결재무정보 → 매출액",
+      "pending_at_filing": null,
+      "approval_document_id": null
+    },
+    {
+      "id": "revenue-20250313001171",
+      "company_id": "00161383",
+      "account": "매출액",
+      "amount": 558917,
+      "currency": "KRW",
+      "unit": "백만원",
+      "statement": "연결",
+      "period_start": "2024-01-01",
+      "period_end": "2024-12-31",
+      "basis": "누적",
+      "document_id": "20250313001171",
+      "version": "원본",
+      "location": "III. 재무에 관한 사항 → 1. 요약재무정보 → 연결재무정보 → 매출액",
+      "pending_at_filing": null,
+      "approval_document_id": null
+    },
+    {
+      "id": "revenue-20260312001230",
+      "company_id": "00161383",
+      "account": "매출액",
+      "amount": 576685,
+      "currency": "KRW",
+      "unit": "백만원",
+      "statement": "연결",
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31",
+      "basis": "누적",
+      "document_id": "20260312001230",
+      "version": "원본",
+      "location": "III. 재무에 관한 사항 → 1. 요약재무정보 → 연결재무정보 → 매출액",
+      "pending_at_filing": true,
+      "approval_document_id": "20260320800648"
+    }
+  ]
+}
