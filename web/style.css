@@ -1,0 +1,130 @@
+* { box-sizing: border-box }
+:root {
+  --ink: #142940;
+  --muted: #51667a;
+  --line: #dce4ec;
+  --accent: #006b62;
+  --tint: #e0f6f1;
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  color: var(--ink);
+  background: #f3f6fa;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+[hidden], #notice:empty { display: none }
+body, h1, h2, h3, p, blockquote, ul { margin: 0 }
+a { color: var(--accent); text-underline-offset: 4px }
+a:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid #326deb; outline-offset: 2px }
+.wrap { width: min(1220px, 93%); margin: auto }
+header { background: var(--ink); color: white }
+header .wrap, footer, .meta, .toolbar, nav, nav a, .panelHead, .links, .status, ul a {
+  display: flex; align-items: center; gap: 12px;
+}
+header .wrap { min-height: 68px; font-weight: 700; font-size: 19px }
+header span { margin-left: auto; font-size: 13px; color: #a8e3dd; font-weight: 500 }
+.intro { padding: 30px 0 24px }
+.meta, small, #hint, footer, details, #panel > p:not(#reason), .source p {
+  font-size: 14px; color: var(--muted);
+}
+.meta label, h3 { color: var(--accent); font-size: 14px; font-weight: 700 }
+h1 { font-size: clamp(21px, 3vw, 32px); line-height: 1.4; margin: 5px 0 }
+select {
+  cursor: pointer; font: inherit; color: inherit; letter-spacing: -.035em;
+  border: 0; background: transparent; max-width: 100%; margin-left: -4px;
+}
+#summary { color: #40556a }
+.layout { display: grid; grid-template-columns: 1.55fr 1fr; gap: 20px; align-items: start }
+.card {
+  background: white; border: 1px solid var(--line); border-radius: 18px;
+  box-shadow: 0 4px 12px #1d345406; min-width: 0;
+}
+h2 { font-size: 20px; letter-spacing: -.03em }
+h2 small { color: var(--accent); margin-left: 4px }
+.toolbar, .panelHead { justify-content: space-between }
+.toolbar { padding: 16px 22px; border-bottom: 1px solid var(--line) }
+nav { background: #edf2f7; padding: 4px; border-radius: 11px; gap: 2px }
+nav a {
+  font-size: 14px; gap: 6px; text-decoration: none; padding: 7px 14px;
+  border-radius: 8px; color: var(--muted); font-weight: 600;
+}
+nav svg { stroke: currentColor; fill: none; stroke-width: 1.6 }
+nav [aria-current=page] { color: var(--accent); background: white; box-shadow: 0 1px 5px #1531431a }
+#hint { border-top: 1px solid var(--line); padding: 16px 22px }
+.chart {
+  display: block; width: 100%;
+  background: radial-gradient(#dbe4ed .85px, transparent 1px) center / 18px 18px;
+}
+.chart a { cursor: pointer }
+.chart rect { fill: white; stroke: #b4c5d5; stroke-width: 1.4 }
+.chart text { text-anchor: middle; fill: var(--muted); font-size: 14px; font-weight: 600 }
+.chart .name { font-size: 18px; fill: var(--ink); font-weight: 700 }
+.chart circle { fill: var(--accent) }
+.chart a:is(:hover,:focus-visible,[aria-current=true]) rect {
+  fill: var(--tint); stroke: var(--accent); stroke-width: 2;
+}
+.chart .origin rect, .chart .origin:is(:hover,:focus-visible) rect { fill: #164363; stroke: none }
+.chart .origin text { fill: #a6ebdf }
+.chart .origin .name { fill: white; font-size: 16px }
+.chart path { fill: none }
+.hit { stroke: transparent; stroke-width: 28 }
+.wire { stroke: #516b80; stroke-width: 2.5 }
+.edge:is(:hover,:focus-visible,[aria-current=true]) .wire { stroke: var(--accent); stroke-width: 4 }
+.dashed .wire { stroke-dasharray: 4 2 }
+.dotted .wire { stroke-linecap: round; stroke-dasharray: .1 3 }
+.faint .wire { opacity: .38 }
+@media (prefers-reduced-motion: no-preference) {
+  .edge[aria-current=true] .wire { animation: reveal .32s ease-out }
+  @keyframes reveal { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0) } }
+}
+ul { list-style: none; padding: 14px 20px }
+li { margin: 10px 0 }
+ul a { text-decoration: none; padding: 24px 16px; border: 1px solid var(--line); border-radius: 12px; color: var(--ink) }
+ul a:is(:hover,[aria-current=true]) { background: var(--tint); border-color: var(--accent) }
+ul a::after { content: "›"; font-size: 23px; color: var(--muted) }
+ul .status { margin-left: auto }
+.status { color: var(--accent); font-size: 14px; gap: 8px; font-weight: 600 }
+.status::before { content: ""; width: 32px; border-top: 3px solid }
+.dashed::before { border-top-style: dashed }
+.dotted::before { border-top-style: dotted }
+.faint::before { opacity: .38 }
+#panel { padding: 24px; scroll-margin: 12px }
+#panel:focus-visible { outline: 2px solid #487db0 }
+#panel h2 { font-size: 24px }
+#panel > p:not(#reason), #status, details { margin-top: 6px }
+#close { font-size: 26px; text-decoration: none; color: var(--muted); text-align: center; width: 40px }
+summary { cursor: pointer; width: fit-content }
+.source, #citations section { border-top: 1px solid var(--line); margin-top: 18px }
+.source { padding-top: 18px }
+.source a { display: inline-block; font-weight: 600; margin-bottom: 5px }
+.source strong, #notice { color: #92450e; font-size: 14px }
+#notice { margin-top: 1em }
+h3 { margin: 16px 0 4px }
+blockquote {
+  font-weight: 650; background: #f0f5fa; border-left: 3px solid #517894;
+  margin: 8px 0; padding: 10px 12px;
+}
+#citations p { font-size: 15px }
+.links { margin-top: 15px }
+.links a { text-decoration: none; text-align: center; font-weight: 600; padding: 10px 4px; border: 1px solid; border-radius: 9px; flex: 1 }
+.links a:first-child { background: var(--accent); border-color: var(--accent); color: white }
+.links a:hover { text-decoration: underline }
+.caution { margin-top: 18px; background: #fff6e6; color: #744212; padding: 12px 14px; border-radius: 10px; font-size: 14px }
+footer.wrap { padding: 20px 0 28px; justify-content: space-between }
+@media (max-width: 1000px) {
+  .layout { grid-template-columns: 1fr }
+  .wrap { max-width: 780px }
+}
+@media (max-width: 660px) {
+  header .wrap { min-height: 56px; font-size: 16px; gap: 7px }
+  header svg { width: 26px }
+  .intro { padding: 20px 0 }
+  #summary { font-size: 14px }
+  .layout { gap: 14px }
+  .toolbar, #hint { padding: 13px 16px }
+  ul { padding: 0 12px }
+  ul a { padding: 10px; gap: 6px; flex-wrap: wrap }
+  .status { font-size: 13px; gap: 5px }
+  .status::before { width: 22px }
+  #panel { padding: 16px }
+  footer.wrap { font-size: 12px }
+}
