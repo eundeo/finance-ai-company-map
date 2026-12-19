@@ -1,0 +1,73 @@
+.wrap { max-width: 1120px }
+header a { color: white; text-decoration: none; font-size: 16px }
+.intro, #presets, label { display: flex; align-items: center; gap: 10px; flex-wrap: wrap }
+.intro { justify-content: space-between }
+#company { color: var(--accent) }
+.card { margin-bottom: 20px }
+.toolbar { flex-wrap: wrap; background: #f9fbfd; border-radius: 18px 18px 0 0 }
+label { font-weight: 650 }
+button, input {
+  font: inherit; color: var(--ink); background: white; border: 1px solid #b4c5d5;
+  border-radius: 8px; padding: 7px 10px; cursor: pointer;
+}
+button { font-size: 14px }
+button:hover { border-color: var(--accent) }
+button[aria-pressed=true] { color: white; background: var(--accent); border-color: var(--accent) }
+#history {
+  list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  padding: 22px 26px; margin: 0; row-gap: 16px;
+}
+#history li { margin: 0; padding: 14px 16px 0 0; position: relative; border-top: 2px solid #c2d4dd }
+#history li::before {
+  content: ""; position: absolute; top: -7px; left: 0; width: 12px; height: 12px;
+  border-radius: 50%; background: var(--accent); outline: 4px solid var(--tint);
+}
+#history li:first-child::before { background: #3665af; border-radius: 2px; outline-color: #e6eefb }
+time { display: block; font-weight: 700; font-size: 19px; color: var(--accent) }
+#history li:first-child time { color: #27589f }
+#history span { font-size: 14px }
+#snapshot { padding: 18px 24px }
+table { width: 100%; text-align: left; border-collapse: collapse; font-size: 15px }
+th, td { border-top: 1px solid var(--line); padding: 14px 24px; vertical-align: top }
+thead th { font-size: 14px; font-weight: 600; background: #f3f7fb; color: var(--muted); padding-block: 9px }
+tbody th, td strong { font-size: 19px }
+td[colspan] { color: var(--muted); vertical-align: middle }
+table small, mark, td a { display: block; font-weight: 400 }
+mark { color: #874300; background: #fff2d9; font-size: 13px; width: fit-content; padding: 2px 6px; border-radius: 4px; margin-top: 4px }
+td a { width: fit-content; font-weight: 600; margin-bottom: 3px }
+details { margin: 3px 0 }
+#growth {
+  display: grid; grid-template-columns: auto auto 1fr; gap: 2px 16px; align-items: center;
+  border-radius: 0 0 18px 18px; padding: 18px 24px; background: var(--tint);
+}
+#growth h3, #growth strong { grid-row: 1 / 3; margin: 0; color: var(--accent) }
+#growth strong { font-size: 24px }
+#growth p { font-weight: 600 }
+#limits { font-size: 14px; color: var(--muted) }
+@media (max-width: 900px) {
+  th, td { padding-inline: 10px }
+  #growth { grid-template-columns: auto 1fr }
+  #growth p, #growth small { grid-column: 1 / -1 }
+}
+@media (max-width: 720px) {
+  .intro { padding: 12px 0 16px }
+  nav { width: 100% }
+  nav a { flex: 1; padding-inline: 2px; justify-content: center }
+  label, #presets { gap: 6px }
+  button { padding: 7px 8px }
+  #history { display: block; padding: 16px 22px }
+  #history li { padding: 0 0 14px 18px; border: 0; border-left: 2px solid var(--line) }
+  #history li:last-child { padding-bottom: 0; border-color: transparent }
+  #history li::before { left: -7px; top: 7px }
+  time { display: inline; margin-left: 8px; font-size: 16px }
+  #history span { display: block }
+  #snapshot, #growth { padding: 14px 16px }
+  #snapshot { font-size: 18px }
+  table, tbody { display: block }
+  thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+  tbody tr { display: grid; gap: 6px; border-top: 1px solid var(--line); padding: 14px 16px }
+  tbody th, td { border: 0; padding: 0 }
+  tbody th { color: var(--muted); font-size: 15px }
+  tbody th small, td:nth-child(2) small { display: inline; margin: 0 6px }
+  td:nth-child(2) small { margin-left: 0 }
+}
