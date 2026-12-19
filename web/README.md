@@ -8,6 +8,6 @@
 |---|---|
 | [map/](map/README.md) | 이벤트 선택과 기업 후보 탐색, 연결선의 근거 상태 표시 |
 | [evidence/](evidence/README.md) | 관계 설명, 근거 문장과 원문 위치 확인 |
-| [timeline/](timeline/README.md) | S4 예정 · 재무 대상 기간과 공개 시점, 출처가 있는 수치의 비교 |
+| [timeline/](timeline/README.md) | 재무 대상 기간과 공개 시점, 출처가 있는 수치의 비교 |
 
 첫 화면은 [파일럿](../docs/pilot.md) 사례로 점검한다. 확인할 사용자 과제와 완료 기준은 [실행 기획안](../docs/project-plan.md#첫-데모-완료-기준)에 있다.

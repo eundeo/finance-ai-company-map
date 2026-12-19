@@ -39,7 +39,7 @@ async function start() {
   if (!response.ok) throw new Error("샘플 요청 실패");
   const data = await response.json();
   for (const event of data.events) picker.add(new Option(event.title, event.id));
-  $("#asOf").textContent = "데이터 기준일 " + data.documents.map(d => d.collected_on).sort().pop();
+  $("#asOf").textContent = "데이터 수집일 " + data.documents.map(d => d.collected_on).sort().pop();
 
   let previous;
   let opener;
@@ -81,6 +81,7 @@ async function start() {
       if (!opener?.isConnected || opener.dataset.id !== active.relation.id) opener = null;
       const expanded = opener?.matches(".chart .company") && opener.dataset.id === active.relation.id;
       evidencePanel(panel, active, reset, expanded);
+      $("#timelineLink").href = "timeline/?" + current.slice(1);
       if (previous?.id !== active.relation.id || opener) {
         panel.focus({ preventScroll: true });
         if (window.innerWidth <= 1000) panel.scrollIntoView({ block: "start" });

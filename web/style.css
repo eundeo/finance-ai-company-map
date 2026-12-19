@@ -128,3 +128,4 @@ footer.wrap { padding: 20px 0 28px; justify-content: space-between }
   #panel { padding: 16px }
   footer.wrap { font-size: 12px }
 }
+#timelineLink { display: block; font-weight: 650; margin-top: 18px }
