@@ -1,55 +1,67 @@
 # 뉴스·공시 기업 탐색 지도
 
-금융인공지능 실무 개인 프로젝트입니다. 경제 뉴스를 계기로 기업을 조사하는 주식 입문자와 대학생이 기업의 연결 이유를 공시 원문에서 확인하고, 비교 가능한 재무 수치를 공개 시점과 함께 살펴보는 웹 서비스를 기획합니다.
+주식 입문자와 대학생이 **뉴스와 기업이 어떤 사업으로 연결되는지** 공시에서 확인하는 정적 웹 데모입니다. NVIDIA Blackwell 발표에서 출발해 국내 세 기업의 HBM(고대역폭 메모리) 관련 사업을 조사하고, 조회일에 공개된 연간 연결 매출액을 비교합니다.
 
-## 관계 지도와 재무 타임라인 실행
+[발표자료 PDF](docs/submission/금융인공지능실무_기말_뉴스공시기업탐색지도_v1.pdf) · [편집용 PPTX](docs/submission/금융인공지능실무_기말_뉴스공시기업탐색지도_v1.pptx) · [결과 보고서](docs/dev/S8-제출/report.md) · [제출 요건](docs/submission.md)
 
-저장소 루트에서 아래 명령을 실행하고 [기업 탐색 지도](http://127.0.0.1:8000/web/)를 엽니다. 종료는 Ctrl+C입니다.
+![Blackwell 공개와 국내 세 기업의 HBM 사업 관계 지도. S3 map.png, a873236](docs/dev/S3-지도/evidence/map.png)
+
+## 로컬 시연
+
+Python 3.9 이상이 필요합니다. 저장소를 내려받아 루트에서 다음 명령을 실행하고 Chrome으로 [기업 탐색 지도](http://127.0.0.1:8000/web/)를 여세요. 종료는 Ctrl+C입니다.
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-- Blackwell 공개 이벤트가 선택된 상태로 시작합니다. 연결선은 근거 패널을 열고, 기업 노드는 기업 정보도 펼칩니다. 목록에서도 같은 근거와 원문을 열 수 있습니다. 660px 이하에서는 목록을 사용합니다.
-- 근거 패널의 **재무 타임라인 보기**에서 기준일을 바꿉니다. 2026년 3월 11일과 12일의 한미반도체 FY2025 매출액을 비교해 보세요. 20일에는 주총 결과도 열립니다. 기업을 전환해도 기준일을 유지합니다. [S4 개발보고서와 캡처](docs/dev/S4-타임라인/report.md)에 검증 결과와 한계를 기록했습니다.
-- 지도에서 Tab과 Enter로 선택하고 Esc로 근거를 닫습니다. 주소의 `#event=blackwell&view=map&relation=business-00164779` 부분에 선택이 저장됩니다. 다른 컴퓨터에서는 그곳에서 실행한 서버 주소에 붙입니다.
-- 검수 샘플과 [d3-hierarchy 3.1.2](web/vendor/d3-hierarchy.min.js) ([ISC](web/vendor/d3-hierarchy.LICENSE))는 저장소에 들어 있어 인터넷 없이 시연할 수 있습니다. 출처 원문을 열 때는 인터넷이 필요합니다. 파일을 직접 열면 JSON을 읽지 못할 수 있습니다.
-- [S3 개발보고서와 캡처](docs/dev/S3-지도/report.md)에 세 기업의 원문 대조 결과와 링크 제한을 기록했습니다. HBM 사업 관련성만 확인하며 투자 판단용이 아닙니다.
+1. Blackwell 공개(2024-03-18)를 선택한 지도에서 한미반도체 연결선을 누릅니다. 기업 이름을 누르면 기업 정보도 펼칩니다. 폭 660px 이하에서는 목록을 사용합니다.
+2. [근거 패널](docs/dev/S3-지도/evidence/map-00161383.png)의 **해당 절 열기**에서 사업보고서 II.1의 HBM 열압착 본더 문구를 찾습니다. 이 근거로 특정 제품 납품이나 매출 변동 원인을 판단할 수 없습니다.
+3. **재무 타임라인 보기**에서 [2026-03-11](docs/dev/S4-타임라인/evidence/hanmi-2026-03-11.png)과 [03-12](docs/dev/S4-타임라인/evidence/hanmi-2026-03-12.png)를 비교합니다. FY2025 매출액은 공시일인 12일부터 보이고 [03-20](docs/dev/S4-타임라인/evidence/hanmi-2026-03-20.png)부터 주총 결과 링크도 나타납니다. 기업을 바꿔도 기준일을 유지합니다.
 
-## 검수 샘플과 테스트
+Tab과 Enter로 선택하고 Esc로 닫을 수 있습니다. 주소의 `#event=blackwell&view=map&relation=business-00164779`처럼 선택 상태를 공유할 수 있습니다. 샘플과 [d3-hierarchy 3.1.2](web/vendor/d3-hierarchy.min.js)([ISC](web/vendor/d3-hierarchy.LICENSE))를 포함하므로 시연에 인증키나 네트워크가 필요 없습니다. 원문 열람과 테스트 의존성 설치에는 인터넷이 필요합니다. 파일을 직접 열면 JSON을 읽지 못할 수 있습니다.
 
-Python 3.9 이상과 venv, pip가 필요합니다. 저장소 루트에서 다음 명령으로 가상환경을 만들고 테스트를 실행합니다(macOS·Linux).
+## 설치와 검증
+
+macOS 또는 Linux에서 Python, venv, pip와 Chrome을 준비합니다. 저장소 루트의 새 터미널에서 실행합니다. 테스트는 자체 임시 서버를 엽니다.
 
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m playwright install chromium  # Chrome이 설치돼 있으면 생략 가능
 python -m pipeline.review.validate
-python -m pytest -q
+S3_BROWSER=chrome python -m pytest -q
 ```
 
-검증기는 [Blackwell 샘플](data/sample/blackwell.json)의 오류와 끊긴 참조 수를 출력합니다. [S2 개발보고서](docs/dev/S2-데이터/report.md)에 데이터 규칙과 테스트 결과가 있습니다. 샘플 검증에는 OpenDART 인증키가 필요하지 않습니다. 실제 키는 커밋하지 마세요.
+Chrome이 없다면 `python -m playwright install chromium` 후 `python -m pytest -q`로 실행할 수 있습니다. [추가 검증 방법](tests/README.md)에는 외부 DART 대조 절차도 있습니다. 확인 환경은 Python 3.9.6, pytest 8.4.2, jsonschema 4.25.1, Playwright 1.51.0, Chrome 159.0.8154.108입니다.
 
-[제출 요건](docs/submission.md)과 [단계별 명세](docs/dev/README.md)에 따라 이번 제출은 S0 → S1 → S2 → S3 → S4 → S8로 진행합니다. 수집 자동화, 규칙·AI 추출, 평가는 제외합니다.
+## 데이터와 구현 설계
 
-## 첫 데모 범위
+[검수 샘플](data/sample/blackwell.json)의 수집일과 최초 재무 조회 기준일은 **2026-12-19**입니다. [파일럿 기록](docs/pilot.md)에 이벤트 1건, SK하이닉스·삼성전자·한미반도체의 사업 근거와 FY2024·FY2025 연결 매출액(각 12개월 누적, 백만원 KRW)을 정리했습니다. 사용자 위임을 받은 개발팀장(AI 봇)이 S1에서 DART 원문을 내려받아 대조했습니다.
 
-이벤트 선택 → 기업 후보 탐색 → 근거 문장 열기 → 재무 수치 확인 → 확인된 사실과 미확인 사항 구분
+```mermaid
+flowchart TD
+  A["NVIDIA 발표와 사양, 보도 메타데이터, DART 공시"] --> B["원문 대조 기록 docs/pilot.md"]
+  B --> C["검수 샘플 data/sample/blackwell.json"]
+  C --> D["Python 검증 pipeline/review"]
+  C --> E["web/app.js 관계 지도와 목록"]
+  E --> F["web/evidence/panel.js 근거 패널"]
+  F --> G["web/timeline/timeline.js 재무 타임라인"]
+  C --> G
+  G --> H["web/timeline/finance.js 공개일 필터와 비교 판정"]
+  F --> I["DART 원문과 해당 절"]
+  G --> I
+```
 
-첫 버전은 **이벤트 1개, 국내 상장사 3~5개, 화면 3개**입니다. 관계 지도에서 기업을 찾고, 기업 근거 패널에서 연결 이유와 출처를 열고, 재무 타임라인에서 수치와 공개 시점을 확인합니다. 현재 검수한 세 기업의 FY2024·FY2025 연결 매출액을 표시합니다. 처음 보는 사용자의 시연 관찰은 연기됐습니다.
+[검증기](pipeline/review/validate.py)는 별도로 실행합니다. [웹 화면](web/README.md)은 동일한 JSON을 직접 읽습니다. 재무 기준일은 타임라인에만 적용하고 근거 패널은 수집일까지 검수한 자료를 보여 줍니다.
 
-연결선에 `공시에서 확인`, `보도에서 언급`, `AI 후보·검토 필요`, `공개 자료로 확인 불가`를 표시합니다. 이번 데모에서는 사람이 원문 위치와 설명을 대조한 샘플을 사용합니다. 기술 스택은 [기획안 변경 기록](docs/project-plan.md#변경-기록)에 정리했으며 파일럿에서 Blackwell 공개와 국내 기업 3곳을 선정했습니다.
+## 평가 결과와 한계
 
-## 저장소 구조
+| 항목 | 확인 결과 | 근거 |
+|---|---|---|
+| 데이터 무결성 | 오류 0건, 끊긴 참조 0건 | [S2 검증](docs/dev/S2-데이터/report.md) |
+| 기업 연결 근거 | 세 관계 모두 ‘공시에서 확인’. Reuters 게재본은 HTTP 403으로 확인 필요 | [S3 대조](docs/dev/S3-지도/report.md) |
+| 재무 표시 | 매출액 6건과 전년 대비 증감률 3건 대조. 정정은 테스트용 가상 사례로만 검증 | [S4 대조](docs/dev/S4-타임라인/report.md) |
+| 첫 사용자 관찰(S4 M7) | 시연 연기, 미측정 | [관찰 양식](docs/dev/S4-타임라인/observation.md) |
+| 수집 자동화(S5), 규칙·AI 추출(S6), 정확성·사용자 평가(S7) | 미구현·미측정. 정확도나 탐색 시간 개선을 판단할 수 없음 | [단계별 범위](docs/dev/README.md) |
 
-| 경로 | 역할 |
-|---|---|
-| [docs/](docs/README.md) | 실행 기획안, 파일럿 작업표, 최초 기획 초안 |
-| [pipeline/](pipeline/README.md) | `collect/` 원문 수집 → `extract/` 후보 추출 → `review/` 원문·수치 검수 |
-| [web/](web/README.md) | `map/` 관계 지도, `evidence/` 기업 근거 패널, `timeline/` 재무 타임라인 |
-| [data/](data/README.md) | 파일럿 데이터의 저장·커밋 기준 |
-| [evaluation/](evaluation/README.md) | `accuracy/` 데이터·AI 정확성, `usability/` 목록과 관계 지도 비교 |
-| [tests/](tests/README.md) | 기업 식별, 출처 추적, 재무·시점 검증에 대한 자동화 테스트 |
-
-세부 완료 기준과 8주 일정은 [실행 기획안](docs/project-plan.md)에 있습니다. 파일럿 선정과 확인 결과는 [1주차 파일럿 작업표](docs/pilot.md)에 기록합니다.
+Chrome 외 브라우저와 실물 휴대전화는 검증하지 않았습니다. 수집일 이후 공시는 자동 반영하지 않으며 같은 날 여러 정정과 일부 계정 정정은 지원하지 않습니다. 이 사례는 공시 탐색 학습용입니다.
